@@ -1,0 +1,13 @@
+{
+  "name": "TestRocket-1",
+  "mass_dry": 6500.0,
+  "Tmax": 294.3e3,
+  "Isp": 359.0,
+  "g0": 9.80665,
+  "angular_rate_limit_deg": 1.0,
+  "time": {
+    "t0": 336.38,
+    "tf": 588.03,
+    "dt": 1.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "rocket_file": "data/rockets/rocket.json",
+  "target_file": "data/targets/target_orbit.json",
+  "initial_file": "data/initials/initial_state.json",
+  "output": {
+    "save_plots": true,
+    "save_logs": true,
+    "plots_dir": "results/plots",
+    "logs_dir": "results/logs"
+  }
+}
