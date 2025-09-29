@@ -12,18 +12,20 @@ def rk4_step(state: StateVector, dt: float, deriv_func: Callable, *args, **kwarg
     k2 = deriv_func(StateVector(state.r + 0.5*dt*k1.r,
                                 state.v + 0.5*dt*k1.v,
                                 state.mass + 0.5*dt*k1.mass,
-                                state.theta,
-                                state.psi), *args, **kwargs)
+                                state.theta + 0.5*dt*k1.theta,
+                                state.psi + 0.5*dt*k1.psi), *args, **kwargs)
+
     k3 = deriv_func(StateVector(state.r + 0.5*dt*k2.r,
                                 state.v + 0.5*dt*k2.v,
                                 state.mass + 0.5*dt*k2.mass,
-                                state.theta,
-                                state.psi), *args, **kwargs)
+                                state.theta + 0.5*dt*k2.theta,
+                                state.psi + 0.5*dt*k2.psi), *args, **kwargs)
+
     k4 = deriv_func(StateVector(state.r + dt*k3.r,
                                 state.v + dt*k3.v,
                                 state.mass + dt*k3.mass,
-                                state.theta,
-                                state.psi), *args, **kwargs)
+                                state.theta + dt*k3.theta,
+                                state.psi + dt*k3.psi), *args, **kwargs)
 
     r_new = state.r + dt/6.0*(k1.r + 2*k2.r + 2*k3.r + k4.r)
     v_new = state.v + dt/6.0*(k1.v + 2*k2.v + 2*k3.v + k4.v)

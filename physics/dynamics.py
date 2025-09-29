@@ -5,7 +5,7 @@ from models.rocket import Rocket
 from models.orbit import StateVector
 
 
-def rocket_dynamics(state: StateVector, rocket: Rocket, thrust_func: Callable, gravity_func: Callable, u_theta=0.0, u_psi=0.0) -> StateVector:
+def rocket_dynamics(state: StateVector, rocket: Rocket, thrust_func: Callable, gravity_func: Callable, u_theta=1.0, u_psi=1.0) -> StateVector:
     """
     Правые части уравнений движения ракеты.
 

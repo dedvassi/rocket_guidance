@@ -24,7 +24,7 @@ class StateVector:
 
         # if not isinstance(self.mass, (int, float)) or self.mass <= 0:
         #     raise ValueError("mass must be a positive number")
-
+        self.mass = float(self.mass)
         self.theta = float(self.theta)
         self.psi = float(self.psi)
 
@@ -67,19 +67,19 @@ class StateVector:
 
 @dataclass
 class OrbitTarget:
-    r_target: np.ndarray
-    v_target: np.ndarray
+    r: np.ndarray
+    v: np.ndarray
 
     def __post_init__(self):
-        self.r_target = _to_vector(self.r_target, "r_target")
-        self.v_target = _to_vector(self.v_target, "v_target")
+        self.r = _to_vector(self.r, "r_target")
+        self.v = _to_vector(self.v, "v_target")
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "OrbitTarget":
         if "r_target" not in d or "v_target" not in d:
             raise KeyError("target dict must contain 'r_target' and 'v_target'")
-        return cls(r_target=np.array(d["r_target"], dtype=float),
-                   v_target=np.array(d["v_target"], dtype=float))
+        return cls(r=np.array(d["r_target"], dtype=float),
+                   v=np.array(d["v_target"], dtype=float))
 
     def to_dict(self) -> Dict[str, Any]:
         return {"r_target": self.r_target.tolist(), "v_target": self.v_target.tolist()}
